@@ -1,4 +1,14 @@
+<<<<<<< HEAD
 /* ===== RESET & VARIABEL ===== */
+=======
+git add lpk-2b/
+git commit -m "LKP 2B: Responsive design dengan media queries"
+git pushgit add lpk-2b/
+git commit -m "LKP 2B: Responsive design dengan media queries"
+git pushgit add lpk-2b/
+git commit -m "LKP 2B: Responsive design dengan media queries"
+git push/* ===== RESET & VARIABEL ===== */
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -269,6 +279,7 @@ footer strong {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+<<<<<<< HEAD
 
 /* ==================================================================
    LKP 2B: RESPONSIVE DESIGN (tempel di paling bawah style.css)
@@ -353,3 +364,5 @@ img { max-width: 100%; height: auto; }
   .cards { grid-template-columns: repeat(4, 1fr); }
   .card:nth-child(n+3) { padding-top: 0; border-top: 0; }
 }
+=======
+>>>>>>> afa7207997928e83edc8f31b3980c89313c7ff34
