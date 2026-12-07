@@ -2,36 +2,49 @@ const express = require('express');
 const app = express();
 const PORT = 3000;
 
-// Middleware untuk membaca data berformat JSON dari request body
+// Middleware untuk membaca data JSON dari request body (untuk POST)
 app.use(express.json());
 
-// Route dasar (Endpoint pertama)
-app.get('/', (req, res) => {
-  res.send('Hello, ini adalah server Express.js pertama saya!');
-});
-
-// Data dummy (sebagai pengganti database)
-let mahasiswa = [
-  { id: 1, nama: "Ahmad", jurusan: "Informatika" },
-  { id: 2, nama: "Budi", jurusan: "Sistem Informasi" }
+// Data dummy (simulasi database)
+let items = [
+  { id: 1, nama: "Laptop" },
+  { id: 2, nama: "Mouse" }
 ];
 
-// GET: Ambil semua data mahasiswa
-app.get('/api/mahasiswa', (req, res) => {
-  res.json(mahasiswa);
+// 1. GET semua items
+app.get('/api/items', (req, res) => {
+  res.json(items);
 });
 
-// POST: Tambah data mahasiswa baru
-app.post('/api/mahasiswa', (req, res) => {
-  const dataBaru = {
-    id: mahasiswa.length + 1,
-    nama: req.body.nama,
-    jurusan: req.body.jurusan
-  };
-  mahasiswa.push(dataBaru);
-  res.status(201).json({ pesan: "Data berhasil ditambahkan", data: dataBaru });
+// 2. GET item berdasarkan ID
+app.get('/api/items/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const item = items.find(i => i.id === id);
+  
+  if (item) {
+    res.json(item);
+  } else {
+    res.status(404).json({ pesan: "Item tidak ditemukan" });
+  }
 });
-// Menjalankan server
+
+// 3. POST untuk menambah item baru
+app.post('/api/items', (req, res) => {
+  // Validasi sederhana jika body kosong
+  if (!req.body.nama) {
+    return res.status(400).json({ pesan: "Nama item harus diisi" });
+  }
+
+  const itemBaru = {
+    id: items.length + 1,
+    nama: req.body.nama
+  };
+  
+  items.push(itemBaru);
+  res.status(201).json({ pesan: "Item berhasil ditambahkan", data: itemBaru });
+});
+
+// Jalankan server
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
 });
